@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "QA Companion",
+  "description": "Manual Testing Companion for QA Engineers",
+  "version": "1.0.0",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QA Companion"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scanner.js",
+            "content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
